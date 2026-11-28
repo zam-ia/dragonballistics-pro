@@ -8,7 +8,8 @@
 
   const root = document.createElement('div');
   root.id = 'dragonballistics-guide-root';
-  root.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;isolation:isolate';
+  root.style.cssText =
+    'position:fixed;inset:0;z-index:2147483647;pointer-events:none;isolation:isolate';
   const shadow = root.attachShadow({ mode: 'closed' });
   const css = document.createElement('style');
   css.textContent = `
@@ -55,13 +56,21 @@
   shadow.append(css, canvas, panel);
 
   const readout = (id) => panel.querySelector('[data-id="' + id + '"]');
-  let mouse = null, a = null, b = null, grid = true, scheduled = false, closed = false, dragging = null;
+  let mouse = null,
+    a = null,
+    b = null,
+    grid = true,
+    scheduled = false,
+    closed = false,
+    dragging = null;
   const paint = () => {
     scheduled = false;
     if (closed) return;
-    const w = root.clientWidth, h = root.clientHeight;
+    const w = root.clientWidth,
+      h = root.clientHeight;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    const cw = Math.round(w * pixelRatio), ch = Math.round(h * pixelRatio);
+    const cw = Math.round(w * pixelRatio),
+      ch = Math.round(h * pixelRatio);
     if (canvas.width !== cw || canvas.height !== ch) {
       canvas.width = cw;
       canvas.height = ch;
@@ -74,32 +83,53 @@
       ctx.strokeStyle = 'rgba(112,235,228,.18)';
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 50) {
-        ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x + 0.5, 0);
+        ctx.lineTo(x + 0.5, h);
+        ctx.stroke();
       }
       for (let y = 0; y < h; y += 50) {
-        ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(w, y + .5); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(w, y + 0.5);
+        ctx.stroke();
       }
     }
     if (mouse) {
       ctx.strokeStyle = '#ffc978';
       ctx.setLineDash([5, 5]);
-      ctx.beginPath(); ctx.moveTo(mouse.x, 0); ctx.lineTo(mouse.x, h);
-      ctx.moveTo(0, mouse.y); ctx.lineTo(w, mouse.y); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(mouse.x, 0);
+      ctx.lineTo(mouse.x, h);
+      ctx.moveTo(0, mouse.y);
+      ctx.lineTo(w, mouse.y);
+      ctx.stroke();
       ctx.setLineDash([]);
       readout('cursor').textContent = Math.round(mouse.x) + ', ' + Math.round(mouse.y);
     }
-    for (const [point, label, color] of [[a, 'A', '#70ebe4'], [b, 'B', '#ffc978']]) {
+    for (const [point, label, color] of [
+      [a, 'A', '#70ebe4'],
+      [b, 'B', '#ffc978'],
+    ]) {
       if (!point) continue;
-      ctx.beginPath(); ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
-      ctx.fillStyle = color; ctx.fill();
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
       ctx.font = 'bold 13px system-ui';
       ctx.fillText(label, point.x + 10, point.y - 10);
     }
     if (a && b) {
-      const dx = b.x - a.x, dy = a.y - b.y;
-      const distance = Math.hypot(dx, dy), angle = Math.atan2(dy, dx) * 180 / Math.PI;
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      const dx = b.x - a.x,
+        dy = a.y - b.y;
+      const distance = Math.hypot(dx, dy),
+        angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
       readout('distance').textContent = distance.toFixed(1) + ' px';
       readout('angle').textContent = angle.toFixed(1) + '°';
     } else {
@@ -108,7 +138,10 @@
     }
   };
   const requestPaint = () => {
-    if (!scheduled && !closed) { scheduled = true; requestAnimationFrame(paint); }
+    if (!scheduled && !closed) {
+      scheduled = true;
+      requestAnimationFrame(paint);
+    }
   };
   const move = (ev) => {
     if (dragging) return;
@@ -145,7 +178,8 @@
     requestPaint();
   });
   readout('clear').addEventListener('click', () => {
-    a = null; b = null;
+    a = null;
+    b = null;
     requestPaint();
   });
   const header = panel.querySelector('.head');
@@ -158,12 +192,18 @@
   header.addEventListener('pointermove', (ev) => {
     if (!dragging) return;
     const r = root.getBoundingClientRect();
-    panel.style.left = Math.max(0, Math.min(r.width - panel.offsetWidth, ev.clientX - r.left - dragging.x)) + 'px';
-    panel.style.top = Math.max(0, Math.min(r.height - panel.offsetHeight, ev.clientY - r.top - dragging.y)) + 'px';
+    panel.style.left =
+      Math.max(0, Math.min(r.width - panel.offsetWidth, ev.clientX - r.left - dragging.x)) + 'px';
+    panel.style.top =
+      Math.max(0, Math.min(r.height - panel.offsetHeight, ev.clientY - r.top - dragging.y)) + 'px';
     panel.style.right = 'auto';
   });
-  header.addEventListener('pointerup', () => { dragging = null; });
-  header.addEventListener('pointercancel', () => { dragging = null; });
+  header.addEventListener('pointerup', () => {
+    dragging = null;
+  });
+  header.addEventListener('pointercancel', () => {
+    dragging = null;
+  });
 
   document.addEventListener('mousemove', move, true);
   window.addEventListener('keydown', key, true);
