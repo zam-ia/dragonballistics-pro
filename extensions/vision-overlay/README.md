@@ -22,3 +22,7 @@ Extensión local de Chrome (Manifest V3), sin dependencias. Muestra reglas y coo
 La extensión no capta píxeles ni lee datos del juego; solo representa una regla geométrica sobre la pantalla. No obtiene información privada, no intercepta comunicaciones, no controla el juego ni usa permisos permanentes de sitios web. Al solicitar pantalla completa desde un elemento `canvas`, Chrome podría ocultar el overlay; utiliza Chrome maximizado para la primera prueba.
 
 Los términos de DragonBound prohíben herramientas externas que otorguen ventajas injustas. Utiliza el overlay solamente en prácticas o entornos donde esté permitido.
+
+## Verificación
+
+Revisa también que las guías no oculten los controles de la pestaña.
