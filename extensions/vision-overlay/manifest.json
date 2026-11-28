@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "DragonBallistics Visual Guide",
+  "version": "0.1.0",
+  "description": "Reglas transparentes y métricas en píxeles en una pestaña autorizada, sin control del juego.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_title": "Activar/desactivar guía visual" },
+  "background": { "service_worker": "background.js" }
+}
