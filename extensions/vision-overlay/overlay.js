@@ -1,4 +1,4 @@
-/* global chrome, document, window, requestAnimationFrame */
+/* global document, window, requestAnimationFrame */
 (() => {
   const slot = '__dragonballisticsGuideCleanup__';
   if (typeof window[slot] === 'function') {
